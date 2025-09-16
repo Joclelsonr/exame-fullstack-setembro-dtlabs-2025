@@ -1,0 +1,34 @@
+{
+  "name": "exame-fullstack-setembro-dtlabs-2025",
+  "version": "1.0.0",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Joclelsonr/exame-fullstack-setembro-dtlabs-2025.git"
+  },
+  "keywords": [],
+  "author": "Joclelson Rodrigues",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Joclelsonr/exame-fullstack-setembro-dtlabs-2025/issues"
+  },
+  "homepage": "https://github.com/Joclelsonr/exame-fullstack-setembro-dtlabs-2025#readme",
+  "description": "",
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.6"
+  },
+  "lint-staged": {
+    "frontend/**/*.{js,jsx,ts,tsx}": [
+      "lint"
+    ],
+    "backend/**/*.{js,ts}": [
+      "lint",
+      "format"
+    ]
+  }
+}
