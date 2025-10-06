@@ -1,0 +1,21 @@
+@URL = http://localhost:3001
+
+### create users
+POST {{ URL }}/user
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "jhondoe@email.com",
+  "password": "JohnDoe@123"
+}
+
+
+### login user
+POST {{ URL }}/auth/signin
+Content-Type: application/json
+
+{
+  "email": "jhondoe@email.com",
+  "password": "JohnDoe@123"
+}
