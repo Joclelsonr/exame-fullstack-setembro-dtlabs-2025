@@ -1,6 +1,7 @@
 {
   "name": "exame-fullstack-setembro-dtlabs-2025",
   "version": "1.0.0",
+  "type": "module",
   "scripts": {
     "prepare": "husky"
   },
@@ -19,16 +20,26 @@
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
+    "@eslint/js": "^9.35.0",
+    "@typescript-eslint/eslint-plugin": "^8.44.0",
+    "@typescript-eslint/parser": "^8.44.0",
+    "eslint": "^9.35.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "globals": "^16.4.0",
     "husky": "^9.1.7",
-    "lint-staged": "^16.1.6"
+    "lint-staged": "^16.1.6",
+    "prettier": "^3.6.2",
+    "typescript-eslint": "^8.44.0"
   },
   "lint-staged": {
     "frontend/**/*.{js,jsx,ts,tsx}": [
-      "lint"
+      "eslint --fix",
+      "prettier --write"
     ],
     "backend/**/*.{js,ts}": [
-      "lint",
-      "format"
+      "eslint --fix",
+      "prettier --write"
     ]
   }
 }
