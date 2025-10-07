@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+
 import {
   Injectable,
   ConflictException,
@@ -37,7 +39,6 @@ export class UserService {
         },
       });
 
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
       const { password, ...userWithoutPassword } = userCreated;
       return userWithoutPassword;
     } catch (error) {
@@ -49,5 +50,10 @@ export class UserService {
 
   async findByEmail(email: string): Promise<User | null> {
     return await this.DBService.user.findUnique({ where: { email } });
+  }
+
+  async findAll(): Promise<Omit<User, 'password'>[]> {
+    const users = await this.DBService.user.findMany();
+    return users.map(({ password, ...user }) => user);
   }
 }
