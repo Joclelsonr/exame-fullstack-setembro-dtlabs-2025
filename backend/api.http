@@ -1,7 +1,7 @@
 @URL = http://localhost:3001
 
 ### create users
-POST {{ URL }}/user
+POST {{ URL }}/user HTTP/1.1
 Content-Type: application/json
 
 {
@@ -12,10 +12,18 @@ Content-Type: application/json
 
 
 ### login user
-POST {{ URL }}/auth/signin
+# @name signIn
+POST {{ URL }}/auth/signin HTTP/1.1
 Content-Type: application/json
 
 {
   "email": "jhondoe@email.com",
   "password": "JohnDoe@123"
 }
+
+###
+@accessToken = {{ signIn.response.body.access_token }}
+
+### get all users
+GET {{ URL }}/user HTTP/1.1
+Authorization: Bearer {{ accessToken }}

@@ -15,7 +15,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  async signIn(signInDto: SignInDto): Promise<{ acceess_token: string }> {
+  async signIn(signInDto: SignInDto): Promise<{ access_token: string }> {
     const user = await this.DBService.user.findUnique({
       where: { email: signInDto.email },
     });
@@ -34,7 +34,7 @@ export class AuthService {
         email: user.email,
       });
 
-      return { acceess_token: token };
+      return { access_token: token };
     } catch (error) {
       if (error instanceof UnauthorizedException) throw error;
       throw new InternalServerErrorException('Failed to sign in', {
