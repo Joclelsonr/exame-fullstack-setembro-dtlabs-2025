@@ -23,5 +23,41 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  devices Device[]
+
   @@map("users")
+}
+
+model Device {
+  uuid        String   @id
+  name        String
+  location    String?
+  sn          String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  heartbeats Heartbeat[]
+
+  @@map("devices")
+}
+
+model Heartbeat {
+  id            String   @id @default(uuid())
+  cpuPercent    Float
+  ramPercent    Float
+  diskFreePct   Float
+  temperature   Float
+  dnsLatencyMs  Float
+  connectivity  Int
+  bootTimestamp DateTime
+  receivedAt    DateTime @default(now())
+
+  deviceId String
+  device   Device @relation(fields: [deviceId], references: [uuid])
+
+  @@map("heartbeats")
 }
