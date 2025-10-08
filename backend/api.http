@@ -27,3 +27,37 @@ Content-Type: application/json
 ### get all users
 GET {{ URL }}/user HTTP/1.1
 Authorization: Bearer {{ accessToken }}
+
+
+### create device
+POST {{ URL }}/device HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{ accessToken }}
+
+{
+  "name": "Sensor Sala 1",
+  "description": "Sensor de temperatura"
+}
+
+### get all devices
+GET {{ URL }}/device HTTP/1.1
+Authorization: Bearer {{ accessToken }}
+
+### get device by uuid
+GET {{ URL }}/device/9865ec16-f513-45d4-aae5-c22a756491de HTTP/1.1
+Authorization: Bearer {{ accessToken }}
+
+
+### update device by uuid
+PATCH {{ URL }}/device/9865ec16-f513-45d4-aae5-c22a756491de HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{ accessToken }}
+
+{
+  "name": "Sensor Sala 1 - Atualizado",
+  "description": "Sensor de temperatura - Atualizado"
+}
+
+### delete device by uuid
+DELETE {{ URL }}/device/9865ec16-f513-45d4-aae5-c22a756491de HTTP/1.1
+Authorization: Bearer {{ accessToken }}
