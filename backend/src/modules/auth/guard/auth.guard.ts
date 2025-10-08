@@ -1,13 +1,12 @@
 import {
+  Injectable,
   CanActivate,
   ExecutionContext,
-  Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { DbService } from 'src/modules/db/db.service';
-
-import type { User } from '@prisma/client';
+import { Request } from 'express';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -17,13 +16,10 @@ export class AuthGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const request = context.switchToHttp().getRequest<{
-      headers: Record<string, string | undefined>;
-      user?: User;
-    }>();
-    const authHeader = request.headers['authorization'];
-    const token =
-      typeof authHeader === 'string' ? authHeader.split(' ')[1] : undefined;
+    const request: Request = context.switchToHttp().getRequest();
+    const token = (request.headers['authorization'] as string)?.split(
+      ' ',
+    )[1] as string | undefined;
     if (!token) {
       throw new UnauthorizedException('No token provided');
     }
