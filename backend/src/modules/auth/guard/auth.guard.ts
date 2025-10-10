@@ -5,7 +5,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { DbService } from 'src/modules/db/db.service';
+import { DbService } from '../../db/db.service';
 import { Request } from 'express';
 
 @Injectable()
